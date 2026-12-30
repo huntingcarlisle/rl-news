@@ -158,18 +158,25 @@
         <h1 class="site-title">RL News Catch-Up</h1>
         <p class="tagline">Reinforcement learning, agentic systems, and the open training-and-serving stack—ranked for signal and updated as the field moves.</p>
       </div>
-      <time class="updated" datetime="2026-12-29T06:15:00-08:00">Last updated Dec 29, 2026 · 6:15 AM PST</time>
+      <time class="updated" datetime="2026-12-30T06:15:00-08:00">Last updated Dec 30, 2026 · 6:15 AM PST</time>
     </header>
 
     <section class="latest" aria-labelledby="latest-heading">
       <div class="section-kicker"><h2 id="latest-heading">Latest</h2><p>3 most recent stories</p></div>
       <div class="feature-grid"><article class="feature-card item" data-topics="stack industry">
-          <div class="meta-row"><time>DEC 28</time><div class="topic-list"><span class="topic">Inference</span><span class="topic">SGLang</span><span class="topic">vLLM</span><span class="topic">Open weights</span></div></div>
-          <div class="article-copy"><h3>MiniMax M4 InferenceX preview: SGLang 152.8 tok/s/user at 960 sessions on GB300, weights still pending</h3>
-          <p>SemiAnalysis InferenceX added MiniMax&rsquo;s 2.74T-total / 66B-active, 1M-context multimodal MoE (launched Dec 3, already covered here) as an official AgentX preview on NVIDIA GB300 NVL72 on Dec 28. SGLang measured 152.8 tok/s/user and vLLM 136 tok/s/user at P90 across 960 concurrent sessions, and ~900 tok/s/user single-session; RadixArk/Inferact ran the benchmarks and SemiAnalysis verified them.</p>
-          <p class="why"><strong>Why:</strong> First independently verified serving numbers for a frontier-scale open-weight candidate, and a direct SGLang/vLLM data point on agentic workloads.</p>
-          <div class="sources"><a class="source" href="https://www.bitbbq.com/42841/" target="_blank" rel="noreferrer">BITBBQ &middot; Dec 28</a><a class="source" href="https://ifai.io/en/news/minimax-m4-inferencex-benchmark-open-weights" target="_blank" rel="noreferrer">IFAI &middot; Dec 28</a></div>
-          <p class="caveat">Weights and licence are still not released and no upstream SGLang/vLLM M4 support PR has surfaced yet; deployment details are withheld and speculative-decoding settings differ between engines, so this does not isolate engine performance. A rerun in upstream CI is planned once weights are public.</p></div>
+          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Inference</span><span class="topic">Agents</span></div></div>
+          <div class="article-copy"><h3>OpenBMB opens MiniCPM-o 5.5 under Apache 2.0, a full-duplex omni-modal agent that watches and listens while it speaks</h3>
+          <p>OpenBMB released the MiniCPM-o 5.5 weights under Apache 2.0 on Dec 29, six days after its hosted API launch. The 35B-total / 3B-active native full-duplex omni-modal agent model watches live video and listens while it speaks, reasons and calls tools, and ships in BF16 plus GGUF/AWQ/GPTQ quantizations with Transformers, vLLM/vLLM-Omni, SGLang-Omni and llama.cpp-omni guides.</p>
+          <p class="why"><strong>Why:</strong> A real-time multimodal agent moves from hosted API to self-hostable open weights under a permissive licence, with serving paths across the major stacks &mdash; including SGLang-Omni &mdash; from day one.</p>
+          <div class="sources"><a class="source" href="https://nexttold.com/news/2026-12-29-minicpm-o-5-5-open-weights/" target="_blank" rel="noreferrer">NextTold &middot; Dec 29</a></div>
+          <p class="caveat">Benchmarks are vendor-reported and unreplicated; English/Chinese per the model card.</p></div>
+        </article><article class="feature-card item" data-topics="quantum industry">
+          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Quantum</span><span class="topic">Industry</span></div></div>
+          <div class="article-copy"><h3>Rigetti&rsquo;s 108-qubit Cepheus accepted at India&rsquo;s C-DAC, billed as the country&rsquo;s largest operational quantum computer</h3>
+          <p>Rigetti said installation and customer acceptance of its 108-qubit Cepheus system are complete at C-DAC&rsquo;s Bengaluru supercomputing data center, billed as India&rsquo;s largest operational quantum computer. The system is built from twelve 9-qubit chiplets; Rigetti expects revenue recognition in Q4 2026 and reaffirmed its FY2026 revenue outlook at ~$20M.</p>
+          <p class="why"><strong>Why:</strong> Customer acceptance &mdash; not just delivery &mdash; of a modular 108-qubit system at a national supercomputing centre is a commercial deployment milestone for chiplet-based scaling, with revenue attached.</p>
+          <div class="sources"><a class="source" href="https://scitechtodayafrica.com/article/965463845-rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac" target="_blank" rel="noreferrer">GlobeNewswire via Sci-Tech Today &middot; Dec 29</a></div>
+          <p class="caveat">Company announcement (GlobeNewswire/SEC 8-K exhibit); no fidelity or benchmark figures were published with the acceptance.</p></div>
         </article><article class="feature-card item" data-topics="stack research">
           <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Reinforcement Learning</span><span class="topic">vLLM</span><span class="topic">Inference</span><span class="topic">Open source</span></div></div>
           <div class="article-copy"><h3>vime v0.4.0: distributed async rollout and sparse delta weight sync cut RL weight payload 99.33%</h3>
@@ -177,19 +184,14 @@
           <p class="why"><strong>Why:</strong> Rollout generation and weight sync dominate GRPO/PPO step time; this attacks both.</p>
           <div class="sources"><a class="source" href="https://vllm-project.github.io/2026/12/29/vime-v0-4-0.html" target="_blank" rel="noreferrer">vLLM Blog &middot; Dec 29</a></div>
           <p class="caveat">Benchmarks are project-reported, and sparse sync currently uses unpacked transfers.</p></div>
-        </article><article class="feature-card item" data-topics="stack research">
-          <div class="meta-row"><time>DEC 28</time><div class="topic-list"><span class="topic">Reinforcement Learning</span><span class="topic">Kernels</span><span class="topic">vLLM</span><span class="topic">Open source</span></div></div>
-          <div class="article-copy"><h3>Invariant Kernel v0.2.0 extends bitwise-consistent RL to Inkling-2-Small and DeepSeek-V4.1-Flash</h3>
-          <p>ByteDance&rsquo;s MIT-licensed Invariant Kernel (first released Dec 16) shipped v0.2.0 on Dec 28, adding SM100 kernels and vLLM/Transformers/VeOmni/VeRL integrations for Inkling-2-Small 594B and DeepSeek-V4.1-Flash 749B &mdash; seven supported models up to 749B &mdash; plus batch 1&ndash;512 qualification sweeps. It rewrites both inference and training stacks around one fixed reduction order, claiming exact rollout/train log-prob parity (max diff 0, IS ratio 1.0), matching or beating native stacks on 93.3% of 5,558 B200 kernel latency tests, and saving 7.5&ndash;36.9 s/step by reusing rollout log-probs.</p>
-          <p class="why"><strong>Why:</strong> Train&ndash;inference mismatch is a silent-collapse risk in on-policy RL; removing it by construction rather than correction is the strong form of the fix.</p>
-          <div class="sources"><a class="source" href="https://github.com/bytedance/Invariant-kernel" target="_blank" rel="noreferrer">GitHub bytedance/Invariant-kernel</a><a class="source" href="https://vvave.fun/en/news/bytedance-invariant-kernel-v0-2-0-bitwise-rl-2026-12-28/" target="_blank" rel="noreferrer">VVAVE &middot; Dec 28</a></div>
-          <p class="caveat">All figures are author-measured, with no independent replication yet.</p></div>
         </article></div>
     </section>
 
     <section class="latest-brief" aria-labelledby="brief-heading">
-      <div class="section-kicker"><h2 id="brief-heading">Latest in brief</h2><p>213 items</p></div>
+      <div class="section-kicker"><h2 id="brief-heading">Latest in brief</h2><p>215 items</p></div>
       <div class="brief-list">
+      <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>OpenBMB has opened the MiniCPM-o 5.5 weights under Apache 2.0</strong> &mdash; the 35B-total / 3B-active native full-duplex omni-modal agent model, released Dec 29 six days after its hosted API launch, watches live video and listens while it speaks, reasons and calls tools, and ships in BF16 plus GGUF/AWQ/GPTQ quantizations with Transformers, vLLM/vLLM-Omni, SGLang-Omni and llama.cpp-omni guides &mdash; a real-time multimodal agent moving from hosted API to self-hostable open weights under a permissive licence, with serving paths across the major stacks from day one &mdash; though the benchmarks are vendor-reported and unreplicated, and the model card lists English/Chinese.</p></article>
+      <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>Rigetti&rsquo;s 108-qubit Cepheus system has been accepted at India&rsquo;s C-DAC</strong> &mdash; installation and customer acceptance are complete at C-DAC&rsquo;s Bengaluru supercomputing data center, billed as India&rsquo;s largest operational quantum computer, built from twelve 9-qubit chiplets, with revenue recognition expected in Q4 2026 and Rigetti&rsquo;s FY2026 revenue outlook reaffirmed at ~$20M &mdash; customer acceptance, not just delivery, of a modular 108-qubit system at a national supercomputing centre, a commercial deployment milestone for chiplet-based scaling with revenue attached &mdash; though it is a company announcement (GlobeNewswire/SEC 8-K exhibit) with no fidelity or benchmark figures published with the acceptance.</p></article>
       <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>vime v0.4.0 extends async RL rollout across Ray nodes and cuts weight-sync payload 99.33%</strong> &mdash; the vLLM blog&rsquo;s Dec 29 release reports rollout time per step &minus;15.15% and end-to-end throughput +19.22% on Qwen3.5-35B-A3B, online EAGLE3/DSpark speculative-decoding training (DSpark 2.02&times; rollout, 1.21&times; full step), and sparse delta weight synchronization via vLLM&rsquo;s Weight Transfer framework taking the average payload from 56.87 GiB to 0.38 GiB (sync time &minus;60.2% on Qwen3-30B-A3B, outputs verified identical to the full checkpoint), plus PipelineRL KV-cache retention across weight updates, Weight Checker/Trace Replay consistency tools, and native Ascend NPU and AMD ROCm support &mdash; attacking rollout generation and weight sync, the two costs that dominate GRPO/PPO step time &mdash; though the benchmarks are project-reported and sparse sync currently uses unpacked transfers.</p></article>
       <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>Sand AI has released the MAGI-2 482B audio-video weights with day-zero SGLang and vLLM-Omni support</strong> &mdash; the full diffusion-transformer checkpoint (482B total, ~27B active, 540p/720p video with stereo audio up to 30s) landed Dec 29 with reference inference code, and on eight H200s SGLang renders a 720p clip in 269s in bf16 or 116s with 8-bit experts, caching and sparse attention &mdash; the largest open video model release to date and another day-zero SGLang/vLLM-Omni serving test &mdash; though it carries a custom non-commercial licence rather than OSI open source, the Artificial Analysis rankings (7th of 46 image-to-video, first among open models) were earned by the API version with the open weights untested, the technical report is pending, and native BF16 targets eight ~240GB GPUs.</p></article>
       <article class="brief-item"><time datetime="2026-12-28">Dec 28</time><p><strong>MiniMax M4&rsquo;s InferenceX preview puts SGLang at 152.8 tok/s/user across 960 sessions on GB300, weights still pending</strong> &mdash; SemiAnalysis InferenceX added the 2.74T-total / 66B-active, 1M-context multimodal MoE as an official AgentX preview on NVIDIA GB300 NVL72 on Dec 28, with SGLang at 152.8 tok/s/user and vLLM at 136 tok/s/user at P90 across 960 concurrent sessions and ~900 tok/s/user single-session, benchmarks run by RadixArk/Inferact and verified by SemiAnalysis &mdash; the first independently verified serving numbers for a frontier-scale open-weight candidate and a direct SGLang/vLLM data point on agentic workloads &mdash; though weights and licence are still not released, no upstream SGLang/vLLM M4 support PR has surfaced yet, deployment details are withheld and speculative-decoding settings differ between engines so this does not isolate engine performance, and a rerun in upstream CI is planned once weights are public.</p></article>
@@ -404,12 +406,12 @@
       <article class="brief-item brief-extra hidden"><time datetime="2026-10-21">Oct 21</time><p><strong>Earlier this week</strong>, HarnessAdapt-RL co-trained a coding agent's policy and its tool-and-hook harness in the same RL run, NVIDIA opened its retrieval layer with open embed, rerank and parse models, and SemiAnalysis's “The Huawei-DeepSeek Symbiosis” µbenchmarked the Ascend 950PR at 99.7% of its attainable GEMM ceiling.</p></article>
       <article class="brief-item brief-extra hidden"><time datetime="2026-10-21">Oct 21</time><p><strong>In the catch-ups</strong>: Microsoft Research Asia's Agent Lightning v1.0 formalizes harness-retaining agentic RL, Artificial Analysis posts the first independent AA-AgentPerf numbers for Vera Rubin NVL72, Tencent's Hy-Memory trains an RL memory writer with open weights, and Paper Instruments' Ultramarine 1 Flash claims frontier-adjacent knowledge-work economics from a ~$300K RL post-train.</p></article>
       </div>
-      <button class="brief-toggle" id="brief-toggle" type="button" aria-expanded="false">Show all 213 briefs</button>
+      <button class="brief-toggle" id="brief-toggle" type="button" aria-expanded="false">Show all 215 briefs</button>
     </section>
 
     <nav class="filters-wrap" aria-label="Filter stories by topic">
       <div class="filters">
-        <button class="filter active" type="button" data-filter="all">All 298</button>
+        <button class="filter active" type="button" data-filter="all">All 300</button>
         <button class="filter" type="button" data-filter="stack">NVIDIA + SGLang</button>
         <button class="filter" type="button" data-filter="safety">Agentic safety</button>
         <button class="filter" type="button" data-filter="research">Algorithms + papers</button>
@@ -419,10 +421,24 @@
     </nav>
 
     <section aria-labelledby="stream-heading">
-      <div class="stream-head"><h2 id="stream-heading">News stream</h2><p>Newest first · all 298 stories remain in the archive</p></div>
+      <div class="stream-head"><h2 id="stream-heading">News stream</h2><p>Newest first · all 300 stories remain in the archive</p></div>
       <div class="news-stream"><section class="stream-group" aria-labelledby="group-dec29">
       <h3 class="date-divider" id="group-dec29">Dec 29</h3>
-      <div class="date-stories"><article class="news-card item" data-topics="stack research">
+      <div class="date-stories"><article class="news-card item" data-topics="stack industry">
+          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Inference</span><span class="topic">Agents</span></div></div>
+          <div class="article-copy"><h3>OpenBMB opens MiniCPM-o 5.5 under Apache 2.0, a full-duplex omni-modal agent that watches and listens while it speaks</h3>
+          <p>OpenBMB released the MiniCPM-o 5.5 weights under Apache 2.0 on Dec 29, six days after its hosted API launch. The 35B-total / 3B-active native full-duplex omni-modal agent model watches live video and listens while it speaks, reasons and calls tools, and ships in BF16 plus GGUF/AWQ/GPTQ quantizations with Transformers, vLLM/vLLM-Omni, SGLang-Omni and llama.cpp-omni guides.</p>
+          <p class="why"><strong>Why:</strong> A real-time multimodal agent moves from hosted API to self-hostable open weights under a permissive licence, with serving paths across the major stacks &mdash; including SGLang-Omni &mdash; from day one.</p>
+          <div class="sources"><a class="source" href="https://nexttold.com/news/2026-12-29-minicpm-o-5-5-open-weights/" target="_blank" rel="noreferrer">NextTold &middot; Dec 29</a></div>
+          <p class="caveat">Benchmarks are vendor-reported and unreplicated; English/Chinese per the model card.</p></div>
+        </article><article class="news-card item" data-topics="quantum industry">
+          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Quantum</span><span class="topic">Industry</span></div></div>
+          <div class="article-copy"><h3>Rigetti&rsquo;s 108-qubit Cepheus accepted at India&rsquo;s C-DAC, billed as the country&rsquo;s largest operational quantum computer</h3>
+          <p>Rigetti said installation and customer acceptance of its 108-qubit Cepheus system are complete at C-DAC&rsquo;s Bengaluru supercomputing data center, billed as India&rsquo;s largest operational quantum computer. The system is built from twelve 9-qubit chiplets; Rigetti expects revenue recognition in Q4 2026 and reaffirmed its FY2026 revenue outlook at ~$20M.</p>
+          <p class="why"><strong>Why:</strong> Customer acceptance &mdash; not just delivery &mdash; of a modular 108-qubit system at a national supercomputing centre is a commercial deployment milestone for chiplet-based scaling, with revenue attached.</p>
+          <div class="sources"><a class="source" href="https://scitechtodayafrica.com/article/965463845-rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac" target="_blank" rel="noreferrer">GlobeNewswire via Sci-Tech Today &middot; Dec 29</a></div>
+          <p class="caveat">Company announcement (GlobeNewswire/SEC 8-K exhibit); no fidelity or benchmark figures were published with the acceptance.</p></div>
+        </article><article class="news-card item" data-topics="stack research">
           <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Reinforcement Learning</span><span class="topic">vLLM</span><span class="topic">Inference</span><span class="topic">Open source</span></div></div>
           <div class="article-copy"><h3>vime v0.4.0: distributed async rollout and sparse delta weight sync cut RL weight payload 99.33%</h3>
           <p>The vLLM blog announced vime v0.4.0, extending fully asynchronous RL rollout across multiple Ray nodes (rollout time per step &minus;15.15%, end-to-end throughput +19.22% on Qwen3.5-35B-A3B) and adding online EAGLE3/DSpark speculative-decoding training (DSpark 2.02&times; rollout, 1.21&times; full step). Sparse delta weight synchronization via vLLM&rsquo;s Weight Transfer framework cuts the average payload from 56.87 GiB to 0.38 GiB (&minus;99.33%, sync time &minus;60.2% on Qwen3-30B-A3B, outputs verified identical to the full checkpoint), alongside PipelineRL KV-cache retention across weight updates, Weight Checker/Trace Replay consistency tools, and native Ascend NPU plus AMD ROCm support.</p>
@@ -2852,7 +2868,7 @@
 
     <footer class="method">
       <p><strong>Source note.</strong> This digest was compiled from indexed web pages, fetched text, and the stated inbox corroboration covering Sep 10–Nov 2, 2026; none of the web items was checked in a live signed-in browser. Dates are publication or announcement dates stated by the source or paper record. Every open verification question from the research set is marked where it appears.</p>
-      <span class="count" id="visible-count">298 shown</span>
+      <span class="count" id="visible-count">300 shown</span>
     </footer>
   </main>
 
