@@ -51,7 +51,7 @@
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; text-rendering: optimizeLegibility; }
     a { color: inherit; }
     button { font: inherit; }
-    code { font-family: var(--mono); font-size: .9em; }
+    code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
     .page { width: min(1180px, calc(100% - 42px)); margin: 0 auto; }
     .masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px; align-items: end; padding: 48px 0 28px; border-bottom: 3px solid var(--ink); }
     .site-title { margin: 0; font: 700 clamp(42px, 6.7vw, 78px)/.94 var(--serif); letter-spacing: -.045em; }
@@ -158,38 +158,41 @@
         <h1 class="site-title">RL News Catch-Up</h1>
         <p class="tagline">Reinforcement learning, agentic systems, and the open training-and-serving stack—ranked for signal and updated as the field moves.</p>
       </div>
-      <time class="updated" datetime="2026-12-30T06:15:00-08:00">Last updated Dec 30, 2026 · 6:15 AM PST</time>
+      <time class="updated" datetime="2026-12-31T06:15:00-08:00">Last updated Dec 31, 2026 · 6:15 AM PST</time>
     </header>
 
     <section class="latest" aria-labelledby="latest-heading">
       <div class="section-kicker"><h2 id="latest-heading">Latest</h2><p>3 most recent stories</p></div>
-      <div class="feature-grid"><article class="feature-card item" data-topics="stack industry">
-          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Inference</span><span class="topic">Agents</span></div></div>
-          <div class="article-copy"><h3>OpenBMB opens MiniCPM-o 5.5 under Apache 2.0, a full-duplex omni-modal agent that watches and listens while it speaks</h3>
-          <p>OpenBMB released the MiniCPM-o 5.5 weights under Apache 2.0 on Dec 29, six days after its hosted API launch. The 35B-total / 3B-active native full-duplex omni-modal agent model watches live video and listens while it speaks, reasons and calls tools, and ships in BF16 plus GGUF/AWQ/GPTQ quantizations with Transformers, vLLM/vLLM-Omni, SGLang-Omni and llama.cpp-omni guides.</p>
-          <p class="why"><strong>Why:</strong> A real-time multimodal agent moves from hosted API to self-hostable open weights under a permissive licence, with serving paths across the major stacks &mdash; including SGLang-Omni &mdash; from day one.</p>
-          <div class="sources"><a class="source" href="https://nexttold.com/news/2026-12-29-minicpm-o-5-5-open-weights/" target="_blank" rel="noreferrer">NextTold &middot; Dec 29</a></div>
-          <p class="caveat">Benchmarks are vendor-reported and unreplicated; English/Chinese per the model card.</p></div>
-        </article><article class="feature-card item" data-topics="quantum industry">
-          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Quantum</span><span class="topic">Industry</span></div></div>
-          <div class="article-copy"><h3>Rigetti&rsquo;s 108-qubit Cepheus accepted at India&rsquo;s C-DAC, billed as the country&rsquo;s largest operational quantum computer</h3>
-          <p>Rigetti said installation and customer acceptance of its 108-qubit Cepheus system are complete at C-DAC&rsquo;s Bengaluru supercomputing data center, billed as India&rsquo;s largest operational quantum computer. The system is built from twelve 9-qubit chiplets; Rigetti expects revenue recognition in Q4 2026 and reaffirmed its FY2026 revenue outlook at ~$20M.</p>
-          <p class="why"><strong>Why:</strong> Customer acceptance &mdash; not just delivery &mdash; of a modular 108-qubit system at a national supercomputing centre is a commercial deployment milestone for chiplet-based scaling, with revenue attached.</p>
-          <div class="sources"><a class="source" href="https://scitechtodayafrica.com/article/965463845-rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac" target="_blank" rel="noreferrer">GlobeNewswire via Sci-Tech Today &middot; Dec 29</a></div>
-          <p class="caveat">Company announcement (GlobeNewswire/SEC 8-K exhibit); no fidelity or benchmark figures were published with the acceptance.</p></div>
+      <div class="feature-grid"><article class="feature-card item" data-topics="stack safety">
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Inference</span><span class="topic">Security</span><span class="topic">SGLang</span></div></div>
+          <div class="article-copy"><h3>SGLang weight-theft chain disclosed: CVE-2026-15978 (CVSS 9.1) and CVE-2026-15977 let unauthenticated callers copy or replace model weights</h3>
+          <p>The GitHub Advisory Database published two advisories on Dec 30 (repo advisories Dec 16) covering sglang &ge;0.4.0, &lt;1.0.0. Five weight-transfer routes &mdash; <code>/init_weights_send_group_for_remote_instance</code>, <code>/send_weights_to_remote_instance</code>, <code>/init_weights_update_group</code>, <code>/update_weights_from_distributed</code> and <code>/get_weights_by_name</code> &mdash; let any HTTP caller copy or replace model weights on servers started without API keys (the default), and <code>/server_info</code> plus <code>/get_server_info</code> (&ge;0.5.8, &lt;1.0.0) returned API/admin keys and the SSL key-file password, defeating an admin key. Both are fixed in 1.0.0 (PyPI Dec 1): weight routes require <code>--admin-api-key</code> and return 403 when none is configured, and server-info redacts secrets.</p>
+          <p class="why"><strong>Why:</strong> These are the RL weight-sync routes, so any reachable pre-1.0.0 rollout server risks silent weight tampering. Until upgraded, block the five weight routes and both server-info routes at the proxy/network boundary and rotate exposed keys.</p>
+          <div class="sources"><a class="source" href="https://github.com/advisories/GHSA-cpqq-22v3-2wfm" target="_blank" rel="noreferrer">GitHub Advisory GHSA-cpqq-22v3-2wfm &middot; Dec 30</a><a class="source" href="https://github.com/advisories/GHSA-r8xv-p3w3-58q4" target="_blank" rel="noreferrer">GitHub Advisory GHSA-r8xv-p3w3-58q4 &middot; Dec 30</a></div>
+          <p class="caveat">No known in-the-wild exploitation has been reported.</p></div>
+        </article><article class="feature-card item" data-topics="stack industry">
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Agents</span><span class="topic">Inference</span></div></div>
+          <div class="article-copy"><h3>China Telecom releases Xing4.1-Flash open weights under Apache 2.0, trained on 8,192 Huawei Ascend 910C chips</h3>
+          <p>China Telecom released Xing4.1-Flash on Hugging Face on Dec 30 under Apache 2.0: a 285B-total / 17B-active MoE with native 1M context, trained on 8,192 Huawei Ascend 910C chips with MindSpore and post-trained with the TeleGym RL pipeline, using MLA, DeepSeek Sparse Attention and IndexShare. The converted PyTorch safetensors (~572GB, roughly 8&times;80GB GPUs in BF16) load in Transformers and vLLM (out-of-tree plugin), and in SGLang via unmerged PR #63234, which requires building from source. It scores 33 on the Artificial Analysis Intelligence Index and follows Xing4.1-Preview (same size and licence, Nov 25).</p>
+          <p class="why"><strong>Why:</strong> Another frontier-scale open-weight MoE trained end-to-end on non-NVIDIA silicon, with an RL post-training pipeline &mdash; and a live test of how fast SGLang/vLLM support lands for Ascend-trained models.</p>
+          <div class="sources"><a class="source" href="https://huggingface.co/XingChen-AGI/Xing4.1-Flash" target="_blank" rel="noreferrer">Hugging Face &middot; Dec 30</a></div>
+          <p class="caveat">Vendor benchmarks against DeepSeek-V4.1-Flash-1017 and GLM-5.3 are unverified; SGLang support is an unmerged PR, not a release.</p></div>
         </article><article class="feature-card item" data-topics="stack research">
-          <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Reinforcement Learning</span><span class="topic">vLLM</span><span class="topic">Inference</span><span class="topic">Open source</span></div></div>
-          <div class="article-copy"><h3>vime v0.4.0: distributed async rollout and sparse delta weight sync cut RL weight payload 99.33%</h3>
-          <p>The vLLM blog announced vime v0.4.0, extending fully asynchronous RL rollout across multiple Ray nodes (rollout time per step &minus;15.15%, end-to-end throughput +19.22% on Qwen3.5-35B-A3B) and adding online EAGLE3/DSpark speculative-decoding training (DSpark 2.02&times; rollout, 1.21&times; full step). Sparse delta weight synchronization via vLLM&rsquo;s Weight Transfer framework cuts the average payload from 56.87 GiB to 0.38 GiB (&minus;99.33%, sync time &minus;60.2% on Qwen3-30B-A3B, outputs verified identical to the full checkpoint), alongside PipelineRL KV-cache retention across weight updates, Weight Checker/Trace Replay consistency tools, and native Ascend NPU plus AMD ROCm support.</p>
-          <p class="why"><strong>Why:</strong> Rollout generation and weight sync dominate GRPO/PPO step time; this attacks both.</p>
-          <div class="sources"><a class="source" href="https://vllm-project.github.io/2026/12/29/vime-v0-4-0.html" target="_blank" rel="noreferrer">vLLM Blog &middot; Dec 29</a></div>
-          <p class="caveat">Benchmarks are project-reported, and sparse sync currently uses unpacked transfers.</p></div>
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Inference</span><span class="topic">Reinforcement Learning</span><span class="topic">Research</span></div></div>
+          <div class="article-copy"><h3>InvariKV: bit-reproducible long-reasoning inference without the 8&ndash;10&times; slowdown</h3>
+          <p>A Dec 30 arXiv preprint co-designs a 4-bit evicting KV cache, a multi-position kernel and schedule-invariant scheduling so cache state depends only on committed tokens. The authors report bit-identical outputs across loads, step sizes and preemption on six models up to 64K tokens, running 1.59&ndash;1.68&times; faster than a reproducible FP8-cache baseline at 4B and 1.08&ndash;1.32&times; faster than vLLM&rsquo;s fastest non-reproducible mode under memory pressure, with accuracy within 1.1 points of a full cache.</p>
+          <p class="why"><strong>Why:</strong> Load-dependent rounding is exactly what breaks RL rollout/train consistency; reproducibility that is faster than the non-reproducible mode removes the usual excuse for skipping it.</p>
+          <div class="sources"><a class="source" href="https://arxiv.org/abs/2612.48839v1" target="_blank" rel="noreferrer">arXiv 2612.48839 &middot; Dec 30</a></div>
+          <p class="caveat">Preprint, author-measured, and compared against vLLM/SGLang reproducible modes that cap concurrency to avoid preemption.</p></div>
         </article></div>
     </section>
 
     <section class="latest-brief" aria-labelledby="brief-heading">
-      <div class="section-kicker"><h2 id="brief-heading">Latest in brief</h2><p>215 items</p></div>
+      <div class="section-kicker"><h2 id="brief-heading">Latest in brief</h2><p>218 items</p></div>
       <div class="brief-list">
+      <article class="brief-item"><time datetime="2026-12-30">Dec 30</time><p><strong>A disclosed SGLang weight-theft chain (CVE-2026-15978, CVSS 9.1, plus CVE-2026-15977) lets unauthenticated callers copy or replace model weights on pre-1.0.0 servers</strong> &mdash; the GitHub Advisory Database published the two advisories Dec 30 (repo advisories Dec 16) covering sglang &ge;0.4.0, &lt;1.0.0: five weight-transfer routes (<code>/init_weights_send_group_for_remote_instance</code>, <code>/send_weights_to_remote_instance</code>, <code>/init_weights_update_group</code>, <code>/update_weights_from_distributed</code>, <code>/get_weights_by_name</code>) were open to any HTTP caller on servers started without API keys, the default, and <code>/server_info</code> plus <code>/get_server_info</code> (&ge;0.5.8, &lt;1.0.0) returned API/admin keys and the SSL key-file password, defeating an admin key; 1.0.0 (PyPI Dec 1) fixes both, requiring <code>--admin-api-key</code> on weight routes (403 when none is configured) and redacting secrets from server-info, and until upgraded the five weight routes and both server-info routes should be blocked at the proxy/network boundary with exposed keys rotated &mdash; these are the RL weight-sync routes, so any reachable pre-1.0.0 rollout server risks silent weight tampering &mdash; though no known in-the-wild exploitation has been reported.</p></article>
+      <article class="brief-item"><time datetime="2026-12-30">Dec 30</time><p><strong>China Telecom has released the Xing4.1-Flash open weights under Apache 2.0</strong> &mdash; the Dec 30 Hugging Face release is a 285B-total / 17B-active MoE with native 1M context, trained on 8,192 Huawei Ascend 910C chips with MindSpore and the TeleGym RL post-training pipeline, using MLA, DeepSeek Sparse Attention and IndexShare; the converted PyTorch safetensors (~572GB, roughly 8&times;80GB GPUs in BF16) load in Transformers and vLLM (out-of-tree plugin) and in SGLang via unmerged PR #63234 (build from source), it scores 33 on the Artificial Analysis Intelligence Index, and it follows Xing4.1-Preview (same size and licence, Nov 25) &mdash; another frontier-scale open-weight MoE trained end-to-end on non-NVIDIA silicon &mdash; though vendor benchmarks against DeepSeek-V4.1-Flash-1017 and GLM-5.3 are unverified.</p></article>
+      <article class="brief-item"><time datetime="2026-12-30">Dec 30</time><p><strong>InvariKV claims bit-reproducible long-reasoning inference without the 8&ndash;10&times; slowdown</strong> &mdash; the Dec 30 arXiv preprint co-designs a 4-bit evicting KV cache, a multi-position kernel and schedule-invariant scheduling so cache state depends only on committed tokens, reporting bit-identical outputs across loads, step sizes and preemption on six models up to 64K tokens, 1.59&ndash;1.68&times; faster than a reproducible FP8-cache baseline at 4B and 1.08&ndash;1.32&times; faster than vLLM&rsquo;s fastest non-reproducible mode under memory pressure, with accuracy within 1.1 points of a full cache &mdash; load-dependent rounding is exactly what breaks RL rollout/train consistency, so reproducibility faster than the non-reproducible mode removes the usual excuse for skipping it &mdash; though it is a preprint, author-measured, against vLLM/SGLang reproducible modes that cap concurrency to avoid preemption.</p></article>
       <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>OpenBMB has opened the MiniCPM-o 5.5 weights under Apache 2.0</strong> &mdash; the 35B-total / 3B-active native full-duplex omni-modal agent model, released Dec 29 six days after its hosted API launch, watches live video and listens while it speaks, reasons and calls tools, and ships in BF16 plus GGUF/AWQ/GPTQ quantizations with Transformers, vLLM/vLLM-Omni, SGLang-Omni and llama.cpp-omni guides &mdash; a real-time multimodal agent moving from hosted API to self-hostable open weights under a permissive licence, with serving paths across the major stacks from day one &mdash; though the benchmarks are vendor-reported and unreplicated, and the model card lists English/Chinese.</p></article>
       <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>Rigetti&rsquo;s 108-qubit Cepheus system has been accepted at India&rsquo;s C-DAC</strong> &mdash; installation and customer acceptance are complete at C-DAC&rsquo;s Bengaluru supercomputing data center, billed as India&rsquo;s largest operational quantum computer, built from twelve 9-qubit chiplets, with revenue recognition expected in Q4 2026 and Rigetti&rsquo;s FY2026 revenue outlook reaffirmed at ~$20M &mdash; customer acceptance, not just delivery, of a modular 108-qubit system at a national supercomputing centre, a commercial deployment milestone for chiplet-based scaling with revenue attached &mdash; though it is a company announcement (GlobeNewswire/SEC 8-K exhibit) with no fidelity or benchmark figures published with the acceptance.</p></article>
       <article class="brief-item"><time datetime="2026-12-29">Dec 29</time><p><strong>vime v0.4.0 extends async RL rollout across Ray nodes and cuts weight-sync payload 99.33%</strong> &mdash; the vLLM blog&rsquo;s Dec 29 release reports rollout time per step &minus;15.15% and end-to-end throughput +19.22% on Qwen3.5-35B-A3B, online EAGLE3/DSpark speculative-decoding training (DSpark 2.02&times; rollout, 1.21&times; full step), and sparse delta weight synchronization via vLLM&rsquo;s Weight Transfer framework taking the average payload from 56.87 GiB to 0.38 GiB (sync time &minus;60.2% on Qwen3-30B-A3B, outputs verified identical to the full checkpoint), plus PipelineRL KV-cache retention across weight updates, Weight Checker/Trace Replay consistency tools, and native Ascend NPU and AMD ROCm support &mdash; attacking rollout generation and weight sync, the two costs that dominate GRPO/PPO step time &mdash; though the benchmarks are project-reported and sparse sync currently uses unpacked transfers.</p></article>
@@ -406,12 +409,12 @@
       <article class="brief-item brief-extra hidden"><time datetime="2026-10-21">Oct 21</time><p><strong>Earlier this week</strong>, HarnessAdapt-RL co-trained a coding agent's policy and its tool-and-hook harness in the same RL run, NVIDIA opened its retrieval layer with open embed, rerank and parse models, and SemiAnalysis's “The Huawei-DeepSeek Symbiosis” µbenchmarked the Ascend 950PR at 99.7% of its attainable GEMM ceiling.</p></article>
       <article class="brief-item brief-extra hidden"><time datetime="2026-10-21">Oct 21</time><p><strong>In the catch-ups</strong>: Microsoft Research Asia's Agent Lightning v1.0 formalizes harness-retaining agentic RL, Artificial Analysis posts the first independent AA-AgentPerf numbers for Vera Rubin NVL72, Tencent's Hy-Memory trains an RL memory writer with open weights, and Paper Instruments' Ultramarine 1 Flash claims frontier-adjacent knowledge-work economics from a ~$300K RL post-train.</p></article>
       </div>
-      <button class="brief-toggle" id="brief-toggle" type="button" aria-expanded="false">Show all 215 briefs</button>
+      <button class="brief-toggle" id="brief-toggle" type="button" aria-expanded="false">Show all 218 briefs</button>
     </section>
 
     <nav class="filters-wrap" aria-label="Filter stories by topic">
       <div class="filters">
-        <button class="filter active" type="button" data-filter="all">All 300</button>
+        <button class="filter active" type="button" data-filter="all">All 303</button>
         <button class="filter" type="button" data-filter="stack">NVIDIA + SGLang</button>
         <button class="filter" type="button" data-filter="safety">Agentic safety</button>
         <button class="filter" type="button" data-filter="research">Algorithms + papers</button>
@@ -421,8 +424,32 @@
     </nav>
 
     <section aria-labelledby="stream-heading">
-      <div class="stream-head"><h2 id="stream-heading">News stream</h2><p>Newest first · all 300 stories remain in the archive</p></div>
-      <div class="news-stream"><section class="stream-group" aria-labelledby="group-dec29">
+      <div class="stream-head"><h2 id="stream-heading">News stream</h2><p>Newest first · all 303 stories remain in the archive</p></div>
+      <div class="news-stream"><section class="stream-group" aria-labelledby="group-dec30">
+      <h3 class="date-divider" id="group-dec30">Dec 30</h3>
+      <div class="date-stories"><article class="news-card item" data-topics="stack safety">
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Inference</span><span class="topic">Security</span><span class="topic">SGLang</span></div></div>
+          <div class="article-copy"><h3>SGLang weight-theft chain disclosed: CVE-2026-15978 (CVSS 9.1) and CVE-2026-15977 let unauthenticated callers copy or replace model weights</h3>
+          <p>The GitHub Advisory Database published two advisories on Dec 30 (repo advisories Dec 16) covering sglang &ge;0.4.0, &lt;1.0.0. Five weight-transfer routes &mdash; <code>/init_weights_send_group_for_remote_instance</code>, <code>/send_weights_to_remote_instance</code>, <code>/init_weights_update_group</code>, <code>/update_weights_from_distributed</code> and <code>/get_weights_by_name</code> &mdash; let any HTTP caller copy or replace model weights on servers started without API keys (the default), and <code>/server_info</code> plus <code>/get_server_info</code> (&ge;0.5.8, &lt;1.0.0) returned API/admin keys and the SSL key-file password, defeating an admin key. Both are fixed in 1.0.0 (PyPI Dec 1): weight routes require <code>--admin-api-key</code> and return 403 when none is configured, and server-info redacts secrets.</p>
+          <p class="why"><strong>Why:</strong> These are the RL weight-sync routes, so any reachable pre-1.0.0 rollout server risks silent weight tampering. Until upgraded, block the five weight routes and both server-info routes at the proxy/network boundary and rotate exposed keys.</p>
+          <div class="sources"><a class="source" href="https://github.com/advisories/GHSA-cpqq-22v3-2wfm" target="_blank" rel="noreferrer">GitHub Advisory GHSA-cpqq-22v3-2wfm &middot; Dec 30</a><a class="source" href="https://github.com/advisories/GHSA-r8xv-p3w3-58q4" target="_blank" rel="noreferrer">GitHub Advisory GHSA-r8xv-p3w3-58q4 &middot; Dec 30</a></div>
+          <p class="caveat">No known in-the-wild exploitation has been reported.</p></div>
+        </article><article class="news-card item" data-topics="stack industry">
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Agents</span><span class="topic">Inference</span></div></div>
+          <div class="article-copy"><h3>China Telecom releases Xing4.1-Flash open weights under Apache 2.0, trained on 8,192 Huawei Ascend 910C chips</h3>
+          <p>China Telecom released Xing4.1-Flash on Hugging Face on Dec 30 under Apache 2.0: a 285B-total / 17B-active MoE with native 1M context, trained on 8,192 Huawei Ascend 910C chips with MindSpore and post-trained with the TeleGym RL pipeline, using MLA, DeepSeek Sparse Attention and IndexShare. The converted PyTorch safetensors (~572GB, roughly 8&times;80GB GPUs in BF16) load in Transformers and vLLM (out-of-tree plugin), and in SGLang via unmerged PR #63234, which requires building from source. It scores 33 on the Artificial Analysis Intelligence Index and follows Xing4.1-Preview (same size and licence, Nov 25).</p>
+          <p class="why"><strong>Why:</strong> Another frontier-scale open-weight MoE trained end-to-end on non-NVIDIA silicon, with an RL post-training pipeline &mdash; and a live test of how fast SGLang/vLLM support lands for Ascend-trained models.</p>
+          <div class="sources"><a class="source" href="https://huggingface.co/XingChen-AGI/Xing4.1-Flash" target="_blank" rel="noreferrer">Hugging Face &middot; Dec 30</a></div>
+          <p class="caveat">Vendor benchmarks against DeepSeek-V4.1-Flash-1017 and GLM-5.3 are unverified; SGLang support is an unmerged PR, not a release.</p></div>
+        </article><article class="news-card item" data-topics="stack research">
+          <div class="meta-row"><time>DEC 30</time><div class="topic-list"><span class="topic">Inference</span><span class="topic">Reinforcement Learning</span><span class="topic">Research</span></div></div>
+          <div class="article-copy"><h3>InvariKV: bit-reproducible long-reasoning inference without the 8&ndash;10&times; slowdown</h3>
+          <p>A Dec 30 arXiv preprint co-designs a 4-bit evicting KV cache, a multi-position kernel and schedule-invariant scheduling so cache state depends only on committed tokens. The authors report bit-identical outputs across loads, step sizes and preemption on six models up to 64K tokens, running 1.59&ndash;1.68&times; faster than a reproducible FP8-cache baseline at 4B and 1.08&ndash;1.32&times; faster than vLLM&rsquo;s fastest non-reproducible mode under memory pressure, with accuracy within 1.1 points of a full cache.</p>
+          <p class="why"><strong>Why:</strong> Load-dependent rounding is exactly what breaks RL rollout/train consistency; reproducibility that is faster than the non-reproducible mode removes the usual excuse for skipping it.</p>
+          <div class="sources"><a class="source" href="https://arxiv.org/abs/2612.48839v1" target="_blank" rel="noreferrer">arXiv 2612.48839 &middot; Dec 30</a></div>
+          <p class="caveat">Preprint, author-measured, and compared against vLLM/SGLang reproducible modes that cap concurrency to avoid preemption.</p></div>
+        </article></div>
+    </section><section class="stream-group" aria-labelledby="group-dec29">
       <h3 class="date-divider" id="group-dec29">Dec 29</h3>
       <div class="date-stories"><article class="news-card item" data-topics="stack industry">
           <div class="meta-row"><time>DEC 29</time><div class="topic-list"><span class="topic">Open weights</span><span class="topic">Inference</span><span class="topic">Agents</span></div></div>
@@ -2868,7 +2895,7 @@
 
     <footer class="method">
       <p><strong>Source note.</strong> This digest was compiled from indexed web pages, fetched text, and the stated inbox corroboration covering Sep 10–Nov 2, 2026; none of the web items was checked in a live signed-in browser. Dates are publication or announcement dates stated by the source or paper record. Every open verification question from the research set is marked where it appears.</p>
-      <span class="count" id="visible-count">300 shown</span>
+      <span class="count" id="visible-count">303 shown</span>
     </footer>
   </main>
 
